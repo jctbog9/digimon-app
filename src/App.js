@@ -1,23 +1,32 @@
 import logo from './logo.svg';
-import './App.css';
+
+import { useState, useEffect } from 'react';
 
 function App() {
+  const [ launches, setLaunches ] = useState([])
+
+  useEffect(() => {
+    fetch('https://digimon-api.vercel.app/api/digimon')
+    .then((response) => {
+      return response.json()
+    })
+    .then((data) => {
+      setLaunches(data)
+    })
+  }, [])
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <ul>
+        {launches.map((launch, idx) => {
+          return (
+            <>
+              <li key={idx}>{launch.name}</li>
+              <img src={launch.img}></img>
+            </>
+          )
+        })}
+      </ul>
     </div>
   );
 }
